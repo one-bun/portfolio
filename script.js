@@ -415,7 +415,7 @@
 
 // ---------- Case study: pause the looping showreel and phone rail while they're off screen ----------
 (function pauseOffscreenLoops() {
-  const loops = document.querySelectorAll(".reel, .rail");
+  const loops = document.querySelectorAll(".reel, .rail, .dl-tag, .dl-bento");
   if (!loops.length || !("IntersectionObserver" in window)) return;
   const io = new IntersectionObserver((entries) => {
     entries.forEach((e) => e.target.classList.toggle("is-paused", !e.isIntersecting));

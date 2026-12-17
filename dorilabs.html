@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dori Labs — Ken Piquero</title>
+  <meta name="description" content="Password-protected case study: Meta ads and an App Store refresh for Dori Labs, an accessibility phone startup." />
+  <meta name="robots" content="noindex" />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono&family=Hanken+Grotesk:wght@300;400;500;700&family=Inter:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>document.documentElement.classList.add("js")</script>
+</head>
+<body class="cs is-locked">
+  <div class="cs-page">
+    <!-- Case study side menu: back + section links (scroll to each section, pink block marks the one in view) -->
+    <aside class="cs-aside">
+      <nav class="cs-toc" aria-label="Case study sections">
+        <a class="chip cs-back" href="index.html">← Back</a>
+        <p class="cs-toc__title">Content</p>
+        <div class="cs-toc__links">
+          <a class="pages__link is-active" href="#overview" aria-current="true"><span class="pages__label">Overview</span></a>
+          <a class="pages__link" href="#achievements"><span class="pages__label">Achievements</span></a>
+          <a class="pages__link" href="#challenge"><span class="pages__label">Challenge</span></a>
+          <a class="pages__link" href="#approach"><span class="pages__label">Approach</span></a>
+          <a class="pages__link" href="#final-designs"><span class="pages__label">Final designs</span></a>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- The case study is encrypted; lock.js swaps this form for the decrypted content once the password is right -->
+    <main class="cs-main" data-locked-main>
+      <form class="lock lock--page" hidden>
+        <p class="lock__title">Password protected</p>
+        <p class="lock__text">Enter the password to view the Dori Labs case study.</p>
+        <div class="lock__row">
+          <input class="lock__input" type="password" name="password" autocomplete="current-password" aria-label="Password" placeholder="Password" />
+          <button class="lock__btn" type="submit">Unlock</button>
+        </div>
+        <p class="lock__error" role="alert" hidden>That password isn’t right. Try again.</p>
+      </form>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <p class="footer__label footer__clock">TORONTO&nbsp;&nbsp;<time id="toronto-time">3:13 am</time></p>
+    <div class="footer__group">
+      <p class="footer__label footer__label--mono">HI!</p>
+      <a href="mailto:k3npiquero@gmail.com">Email</a>
+      <a href="https://www.instagram.com/oreuqipp/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.linkedin.com/in/kenpiquero/" target="_blank" rel="noopener">Linkedin</a>
+      <a href="https://x.com/pink_saucee" target="_blank" rel="noopener">X</a>
+    </div>
+    <div class="footer__group">
+      <p class="footer__label">PAGES</p>
+      <a href="index.html">Work</a>
+      <a href="playground.html">Playground</a>
+      <a href="about.html">About</a>
+      <a href="https://drive.google.com/file/d/1MmYF3_zvHkycv5jFG_6_oVnmKX8XQRYW/view?usp=sharing" target="_blank" rel="noopener">Resume</a>
+    </div>
+    <p class="footer__label footer__copy">KEN PIQUERO © 2026</p>
+  </footer>
+
+  <!-- script.js is loaded by lock.js after the content is unlocked -->
+  <script src="lock.js"></script>
+</body>
+</html>

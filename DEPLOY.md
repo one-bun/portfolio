@@ -24,6 +24,8 @@ What was built here:
 |---|---|
 | `index.html` | Work page: side nav, 3 case-study cards (Ever Lasting has an animated screen showreel), footer |
 | `everlasting.html` | Ever Lasting Fabric Matchmaker case study, with a scroll-spy side menu |
+| `safeguard.html` | SafeGuard case study |
+| `dorilabs.html` + `lock.js` | Password-protected Dori Labs case study (see "Password-protected case study" below) |
 | `playground.html` | Playground grid of projects with hover captions |
 | `about.html` | About page: Spotify "currently listening", photo fan, experience table |
 | `styles.css` | All styles: layouts matching the 1440px Figma frames, plus tablet and phone layouts |
@@ -111,6 +113,19 @@ A browser window opens to log in. Then answer the prompts: set up and deploy →
 
 - **Fonts:** headings use *Alte Haas Grotesk* (Regular and Bold, loaded from `assets/fonts/`); body text uses *Hanken Grotesk* from Google Fonts.
 - **Big GIFs:** the Ever Lasting case study has three large GIFs in `assets/everlasting-quiz/`: `nav-entry.gif` (~23 MB), `catalogue-scroll.gif` (~20 MB) and `hero-quiz.gif` (~11 MB). They work, but converting them to MP4/WebM video would make the page load much faster, especially on phones.
-- **Links:** Safe Guard and Dori Labs case studies aren't built yet; their cards show "coming soon..." and link to `#`.
+- **Links:** all three case-study cards on the Work page open their case studies.
 - **Placeholder metrics:** some Ever Lasting impact numbers are estimates. Swap in real figures before sharing widely.
 - **File names are case-sensitive on Vercel:** keep `src`/`href` paths matching file names exactly (e.g. `Screen-01.png` ≠ `screen-01.png`). They all match today.
+
+## Password-protected case study (Dori Labs)
+
+- Only **encrypted** files are published: `assets/dorilabs/*.bin` plus `manifest.json`. The password is not stored anywhere in the site or the repo.
+- The readable source lives in `private/dorilabs/` (`content.html` and `img/`). That folder is in `.gitignore`, so it never goes to GitHub or Vercel. **Keep a backup of it**, because it is the only editable copy.
+- `lock.js` asks for the password (on the Work page card, or on `dorilabs.html` itself), checks it, then decrypts the page and its images in the browser. Once unlocked, it stays open for the rest of that browser tab's visit.
+- To change the content or the password, edit `private/dorilabs/content.html` (or its images), then rebuild from the repo root:
+
+```bash
+DORI_PASSWORD='your-password' python3 private/dorilabs/build.py
+```
+
+  Then commit and push `assets/dorilabs/`. A rebuild always makes new encrypted files, so anyone still unlocked will be asked for the password again.

@@ -152,8 +152,8 @@
         </div>
       </a>
 
-      <a class="case" href="#">
-        <div class="case__media media--dori" data-cursor="coming soon...">
+      <a class="case" href="dorilabs.html" data-lock>
+        <div class="case__media media--dori" data-cursor="password protected">
           <div class="dori__clouds" aria-hidden="true">
             <div class="dori__drift">
               <img src="assets/halftone-clouds.svg" width="695.58" height="427.908" alt="" />
@@ -194,6 +194,22 @@
   </footer>
 
   <div class="cursor-pill" aria-hidden="true"></div>
+
+  <!-- Password box for the Dori Labs case study (opened by clicking its card) -->
+  <dialog class="lock-dialog" aria-labelledby="lock-title">
+    <form class="lock" method="dialog">
+      <button class="lock__close" type="button" aria-label="Close">×</button>
+      <p class="lock__title" id="lock-title">Password protected</p>
+      <p class="lock__text">Enter the password to view the Dori Labs case study.</p>
+      <div class="lock__row">
+        <input class="lock__input" type="password" name="password" autocomplete="current-password" aria-label="Password" placeholder="Password" />
+        <button class="lock__btn" type="submit">Unlock</button>
+      </div>
+      <p class="lock__error" role="alert" hidden>That password isn’t right. Try again.</p>
+    </form>
+  </dialog>
+
   <script src="script.js"></script>
+  <script src="lock.js"></script>
 </body>
 </html>
