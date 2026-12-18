@@ -9,7 +9,7 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono&family=Hanken+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono&family=Inter:wght@700&family=Hanken+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <script>document.documentElement.classList.add("js")</script>
 </head>
@@ -154,12 +154,20 @@
 
       <a class="case" href="dorilabs.html" data-lock>
         <div class="case__media media--dori" data-cursor="password protected">
-          <div class="dori__clouds" aria-hidden="true">
-            <div class="dori__drift">
-              <img src="assets/halftone-clouds.svg" width="695.58" height="427.908" alt="" />
+          <!-- Tagline ad, 10s loop from the Figma motion: three lines rise in, then the purple logo scene slides up -->
+          <div class="dori-ad" aria-label="Understand every phone call. Instantly. Dori Labs" role="img">
+            <div class="dori-ad__lines" aria-hidden="true">
+              <p>Understand</p>
+              <p>Every phone</p>
+              <p>Call. Instantly.</p>
+            </div>
+            <div class="dori-ad__scene2" aria-hidden="true">
+              <div class="dori-ad__bank dori-ad__bank--far"><img src="assets/dori-clouds-far.svg" width="696.332" height="428.177" alt="" /></div>
+              <div class="dori-ad__bank dori-ad__bank--near"><img src="assets/dori-clouds-near.svg" width="696.332" height="428.177" alt="" /></div>
+              <img class="dori-ad__logo" src="assets/dori-labs-logo.png" width="400" height="400" alt="" />
+              <p class="dori-ad__word">Dori Labs</p>
             </div>
           </div>
-          <img class="dori__icon" src="assets/dori-app-icon.png" alt="Dori Labs app icon" />
         </div>
         <div class="case__meta">
           <ul class="chips">
