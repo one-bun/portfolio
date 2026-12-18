@@ -15,12 +15,14 @@
 </head>
 <body class="cs">
   <div class="cs-page">
-    <!-- Case study side menu: back + section links (scroll to each section, pink block marks the one in view) -->
+    <!-- Case study side menu: breadcrumb at the top, then section links that stay in place level with the hero (the pink block glides to the section in view) -->
     <aside class="cs-aside">
+      <nav class="cs-crumb" aria-label="Breadcrumb">
+        <a class="cs-crumb__back" href="index.html">← Work</a><span class="cs-crumb__sep" aria-hidden="true">/</span><span class="cs-crumb__here" aria-current="page">SafeGuard</span>
+      </nav>
       <nav class="cs-toc" aria-label="Case study sections">
-        <a class="chip cs-back" href="index.html">← Back</a>
-        <p class="cs-toc__title">Content</p>
         <div class="cs-toc__links">
+          <span class="cs-toc__marker" aria-hidden="true"></span>
           <a class="pages__link is-active" href="#overview" aria-current="true"><span class="pages__label">Overview</span></a>
           <a class="pages__link" href="#problem"><span class="pages__label">Problem</span></a>
           <a class="pages__link" href="#research"><span class="pages__label">Research</span></a>

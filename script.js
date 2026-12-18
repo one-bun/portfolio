@@ -243,19 +243,39 @@
   if (!links.length) return;
   const sections = links.map((a) => document.querySelector(a.getAttribute("href")));
   const smooth = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const toc = document.querySelector(".cs-toc");
+  const marker = document.querySelector(".cs-toc__marker");
+  const hero = document.querySelector(".cs-hero, .sg-hero, .dl-hero");
+  let current = -1;
+
+  // Keep the menu's top level with the top of the hero image
+  const alignToHero = () => {
+    if (hero && toc) toc.style.setProperty("--toc-top", Math.round(hero.getBoundingClientRect().top + scrollY) + "px");
+  };
+
+  // Slide the pink block to the middle of the active link
+  const placeMarker = () => {
+    const a = links[current];
+    if (marker && a) marker.style.translate = `0 ${a.offsetTop + (a.offsetHeight - marker.offsetHeight) / 2}px`;
+  };
 
   const setActive = (i) => {
+    if (i === current) return;
+    current = i;
     links.forEach((a, j) => {
       a.classList.toggle("is-active", j === i);
       if (j === i) a.setAttribute("aria-current", "true");
       else a.removeAttribute("aria-current");
     });
+    placeMarker();
   };
 
   // Active = the last section whose top has passed 35% of the viewport (the last one once you hit the bottom)
   let ticking = false;
+  let heldUntil = 0; // after a click, the block stays on the clicked link while the page scrolls there
   const update = () => {
     ticking = false;
+    if (performance.now() < heldUntil) return;
     const line = innerHeight * 0.35;
     let active = 0;
     sections.forEach((s, i) => { if (s && s.getBoundingClientRect().top <= line) active = i; });
@@ -263,14 +283,25 @@
     setActive(active);
   };
   addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-  addEventListener("resize", update);
+  addEventListener("scrollend", () => { heldUntil = 0; }); // scrolling has settled: follow the page again
+  addEventListener("wheel", () => { heldUntil = 0; }, { passive: true }); // the visitor took over scrolling
+  addEventListener("touchstart", () => { heldUntil = 0; }, { passive: true });
+  addEventListener("resize", () => { alignToHero(); placeMarker(); update(); });
+  alignToHero();
   update();
+  // the first position appears in place; after that the block glides
+  if (marker) requestAnimationFrame(() => requestAnimationFrame(() => marker.classList.add("is-ready")));
+  // fonts and images can shift the hero after load
+  addEventListener("load", () => { alignToHero(); placeMarker(); });
+  document.fonts?.ready.then(() => { alignToHero(); placeMarker(); });
 
   links.forEach((a, i) => {
     a.addEventListener("click", (e) => {
       const target = sections[i];
       if (!target) return;
       e.preventDefault();
+      setActive(i); // the block glides straight to the clicked link
+      heldUntil = performance.now() + 1500;
       target.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
       history.replaceState(null, "", a.getAttribute("href"));
     });

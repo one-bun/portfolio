@@ -427,15 +427,33 @@ img { display: block; }
 
 /* Side menu: sticks in place while the case study scrolls */
 .cs-aside { position: relative; }
-.cs-toc {
-  position: sticky; top: 100px;
-  margin-top: 100px;
-  display: flex; flex-direction: column; align-items: flex-start; gap: 8px;
+
+/* Breadcrumb pinned to the top left while the page scrolls: "← Work / Case study name" */
+.cs-crumb {
+  position: fixed; top: 24px; left: 20px; z-index: 20;
+  display: flex; align-items: center; gap: 6px;
+  font-size: 14px; line-height: 1.23; font-weight: 300; white-space: nowrap;
 }
-.cs-back { display: inline-block; font-weight: 300; transition: background-color 150ms ease; }
-.cs-back:hover { background: var(--pink-light); }
-.cs-toc__title { font-family: var(--font-display); font-size: 24px; line-height: 1.23; color: var(--ink); }
-.cs-toc__links { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; }
+.cs-crumb__back { color: var(--ink-subtle); transition: color 150ms ease; }
+.cs-crumb__back:hover { color: var(--pink); }
+.cs-crumb__sep { color: var(--divider); }
+.cs-crumb__here { color: var(--ink); }
+
+/* Section links: stay in place with their top level with the hero image (--toc-top is measured by script.js) */
+.cs-toc {
+  position: sticky; top: var(--toc-top, 332px);
+  margin-top: var(--toc-top, 332px);
+}
+.cs-toc__links { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 5px; }
+.cs-toc .pages__link { padding-left: 15px; }
+.cs-toc .pages__link.is-active::before { content: none; }
+/* One pink block that glides to the section in view */
+.cs-toc__marker {
+  position: absolute; left: 0; top: 0; width: 7px; height: 7px; background: var(--pink); translate: 0 5px;
+  pointer-events: none;
+}
+.cs-toc__marker.is-ready { transition: translate 400ms var(--ease-out); }
+@media (prefers-reduced-motion: reduce) { .cs-toc__marker.is-ready { transition: none; } }
 
 /* Content column */
 .cs-main {
@@ -951,6 +969,7 @@ img { display: block; }
 /* ---------- Narrow screens: stack the side-by-side blocks ---------- */
 @media (max-width: 1100px) {
   .cs-page { grid-template-columns: minmax(0, 1fr); padding: 0 20px; }
+  .cs-crumb { position: static; padding-top: 24px; }
   .cs-toc { position: static; margin-top: 24px; }
   .cs-main { padding-top: 48px; padding-bottom: 160px; }
   .cs-hero, .cs-saw, .cs-feature { flex-direction: column; display: flex; height: auto; }
